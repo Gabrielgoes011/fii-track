@@ -15,6 +15,7 @@ import diversificacaoRoutes from './modules/diversificacao/diversificacao.routes
 import historicoRoutes from './modules/historico/historico.routes.js'; // importa as rotas de histórico da carteira
 import changePassRoutes from './modules/userProfile/changePassword/changePass.routes.js'; // importa as rotas de troca de senha
 import meuPerfilRoutes from './modules/userProfile/myProfile/meuPerfil.routes.js'; // importa as rotas de perfil do usuário
+import relatoriosRoutes from './modules/relatorios/relatorios.routes.js'; // importa as rotas de relatórios
 
 //cria uma aplicação express
 
@@ -34,6 +35,9 @@ app.use(cors({
 }));
 
 //habilita json no corpo da requisição para retornar dados em json
+// A conciliação B3 recebe o extrato inteiro (anos de movimentação): limite maior SÓ nessa rota.
+// Precisa vir antes do express.json() geral, que mantém o padrão de 100kb no resto da API.
+app.use('/api/relatorios/conciliacao-b3', express.json({ limit: '10mb' }));
 app.use(express.json());
 app.use(cookieParser());
 
@@ -66,6 +70,7 @@ apiRouter.use('/', diversificacaoRoutes); // Usa as rotas de diversificação
 apiRouter.use('/', historicoRoutes); // Usa as rotas de histórico da carteira
 apiRouter.use('/', changePassRoutes); // Usa as rotas de troca de senha
 apiRouter.use('/', meuPerfilRoutes); // Usa as rotas de perfil do usuário
+apiRouter.use('/', relatoriosRoutes); // Usa as rotas de relatórios
 
 app.use('/api', apiRouter);
 

@@ -188,7 +188,8 @@ function Sidebar({ isOpen, isMobile, onToggle, onClose, onLogout, onTrocarSenha,
         <nav style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '0 12px', flex: 1 }}>
           {menuItems.map((item, index) => {
             const Icon = item.icon;
-            const isActive = currentPath === item.path;
+            // Sub-rotas (ex.: /relatorios/analise-carteira-ia) mantêm o item do menu ativo.
+            const isActive = currentPath === item.path || (item.path !== '/' && currentPath.startsWith(item.path + '/'));
 
             return (
               <React.Fragment key={item.id}>

@@ -14,6 +14,8 @@ const PaginaRendimentos = lazy(() => import('./pages/rendimentos/rendimentos'));
 const PaginaPrecificacao = lazy(() => import('./pages/precificacao/precificacao'));
 const PaginaOperacoes = lazy(() => import('./pages/operacoes/operacoes'));
 const PaginaRelatorios = lazy(() => import('./pages/relatorios/relatorios'));
+const PaginaAnaliseCarteiraIA = lazy(() => import('./pages/relatorios/analiseCarteiraIA/analiseCarteiraIA'));
+const PaginaConciliacaoB3 = lazy(() => import('./pages/relatorios/conciliacaoB3/conciliacaoB3'));
 const PaginaSeguimentos = lazy(() => import('./pages/cadastros/seguimentos/seguimentos'));
 const PaginaMeusFiis = lazy(() => import('./pages/cadastros/meusFundos/meusFiis'));
 const Login = lazy(() => import('./pages/login/login'));
@@ -153,6 +155,8 @@ function App() {
           <Route path="/precificacao" element={<PaginaPrecificacao />} />
           <Route path="/rendimentos" element={<PaginaRendimentos />} />
           <Route path="/relatorios" element={<PaginaRelatorios />} />
+          <Route path="/relatorios/analise-carteira-ia" element={<PaginaAnaliseCarteiraIA />} />
+          <Route path="/relatorios/conciliacao-b3" element={<PaginaConciliacaoB3 />} />
           <Route path="/configuracoes" element={<Navigate to="/" replace />} />
           <Route
             path="/perfil"
