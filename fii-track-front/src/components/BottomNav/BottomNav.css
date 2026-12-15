@@ -1,0 +1,83 @@
+/* Barra de navegação do celular: cápsula flutuante que ENCOLHE quando a página rola para baixo e volta ao tamanho
+   normal quando rola para cima (estilo Instagram). O estado vem do hook useBarraCompacta (classe --compacta).
+
+   Normal  : largura quase total, ícone + texto, alvos de 48 px.
+   Compacta: cápsula mais estreita e mais baixa, só os ícones (o texto some, mas continua para leitores de tela
+             pelo aria-label), alvos de 40 px.
+
+   A mudança é uma TRANSIÇÃO de CSS (largura, altura e opacidade do texto): se o usuário inverter a rolagem no
+   meio, a barra volta daquele ponto, sem pular. A área reservada embaixo do conteúdo (--bottomnav-h) não muda,
+   senão a rolagem pularia a cada troca. "Reduzir movimento" é tratado no global.css (transições quase instantâneas). */
+.bottomnav {
+  position: fixed;
+  left: 50%;
+  bottom: max(0.75rem, calc(env(safe-area-inset-bottom) - 0.25rem));
+  z-index: 996;                 /* abaixo da TopBar (997), do menu lateral (999) e dos modais (acima de 999) */
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  width: calc(100% - 1.5rem);
+  padding: 6px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  border: 1px solid var(--borda-forte);
+  background: rgba(10, 15, 30, 0.82);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: width var(--dur-lenta) var(--ease-entrada), padding var(--dur-lenta) var(--ease-entrada);
+}
+
+.bottomnav--compacta {
+  width: min(16rem, calc(100% - 1.5rem));
+  padding: 4px;
+}
+
+.bottomnav__item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-mudo);
+  cursor: pointer;
+  transition: min-height var(--dur-lenta) var(--ease-entrada), gap var(--dur-lenta) var(--ease-entrada),
+    background-color var(--dur-lenta) var(--ease-entrada), color var(--dur-lenta) var(--ease-entrada);
+}
+
+.bottomnav--compacta .bottomnav__item {
+  min-height: 40px;
+  gap: 0;
+}
+
+/* item da página atual: "pílula" verde clara com ícone e texto em verde */
+.bottomnav__item--ativo {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent);
+}
+
+.bottomnav__rotulo {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 14px;
+  max-height: 14px;
+  opacity: 1;
+  transition: max-height var(--dur-lenta) var(--ease-entrada), opacity var(--dur-lenta) var(--ease-entrada);
+}
+
+.bottomnav--compacta .bottomnav__rotulo {
+  max-height: 0;
+  opacity: 0;
+}

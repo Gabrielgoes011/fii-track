@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { EsqueletoLista } from '../../../components/ui';
 import { GridDados } from '../../../components/GridDados';
 import { useMeusFiis } from '../../../hooks/cadastros/useMeusFiis';
 import ModalConfirmacao from '../../../components/ModalDeConfirmacao/ModalConfirmacao';
@@ -98,7 +99,7 @@ function PaginaMeusFiis() {
         {isMobile ? (
           <div>
             {loading ? (
-              <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--texto-mudo)' }}>Carregando...</div>
+              <EsqueletoLista />
             ) : !fiis || fiis.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--texto-mudo)', background: 'var(--surface)', borderRadius: '10px', border: '1px solid var(--borda)' }}>
                 Nenhum fundo encontrado.

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { EsqueletoLista } from '../../components/ui';
 import { AiOutlineBarChart, AiOutlineAreaChart } from 'react-icons/ai';
 import { FiAlertTriangle, FiPlus, FiTrash2, FiRepeat, FiUpload, FiFileText, FiDownload, FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import NovaOperacaoModal from './components/modalNovaOperacao';
@@ -285,7 +286,7 @@ export default function PaginaOperacoes() {
 
             {/* Lista de cards */}
             {loading ? (
-              <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--texto-mudo)' }}>Carregando...</div>
+              <EsqueletoLista />
             ) : operacoesComTotal.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--texto-mudo)', background: 'var(--surface)', borderRadius: '10px', border: '1px solid var(--borda)' }}>
                 Nenhuma operação encontrada.

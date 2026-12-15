@@ -58,12 +58,14 @@ Regras:
 
 ## Layout mobile (tela travada)
 
-No celular a tela tem altura fixa (`100dvh`) e **só o conteúdo rola**. A barra inferior (`BottomNav`) fica no fluxo, abaixo da área que rola,
-em vez de `position: fixed`. Assim ela não sobe junto quando a barra de endereço do navegador recolhe.
+No celular a tela tem altura fixa (`100dvh`) e **só o conteúdo rola**: a própria página nunca rola. Por isso a barra inferior (`BottomNav`),
+que é uma cápsula flutuante (`position: fixed`), não sobe junto quando a barra de endereço do navegador recolhe.
+O conteúdo reserva o espaço dela com `padding-bottom` (`--bottomnav-h` + área segura do aparelho), que **não muda** quando a barra encolhe.
 
 - Quem monta isso é o `Layout.jsx`, com as classes `.app-shell-mobile` (raiz) e `.app-scroll-mobile` (área que rola), definidas no `global.css`.
 - Página que quer ocupar a tela inteira usa `minHeight: 'var(--altura-util, 100vh)'` (no PC cai em `100vh`). **Não use `minHeight: '100vh'` solto**: no celular ele cria rolagem sobrando.
-- Não crie elementos `position: fixed` colados embaixo no mobile. Se precisar de uma barra de ações, ponha-a no fluxo da página.
+- Elemento `position: fixed` colado embaixo no mobile só se reservar o espaço dele no `padding-bottom` do conteúdo (como a `BottomNav` faz) e ficar abaixo dos modais (z-index menor que 999). Barra de ações comum: ponha no fluxo da página.
+- **Barra inferior que encolhe:** ao rolar para baixo a cápsula fica mais estreita e só com ícones, e volta ao normal ao rolar para cima (estilo Instagram). O estado vem do hook `useBarraCompacta` (`hooks/useBarraCompacta.js`, igual ao do MoneySpace): troca só depois de 10 px na mesma direção, ignora o elástico do iPhone, fica normal no topo e em página curta, e volta ao normal ao trocar de rota ou tocar na barra. O visual e as transições estão em `components/BottomNav/BottomNav.css`.
 - Campos de texto ficam com 16px no celular (regra no `global.css`), senão o Safari do iPhone dá zoom ao focar.
 
 ---
@@ -81,7 +83,9 @@ Hover e foco ficam no `ui.css` (nada de `onMouseOver` em cada botão).
 | `CabecalhoPagina` | título + ação da página | `titulo`, `subtitulo`, `acao` (o título já se ajusta ao celular) |
 | `Campo` | rótulo + input com foco verde | `rotulo`, `erro` e as props do `<input>` |
 | `Selo` | etiqueta de status | `tom` (`neutro`, `sucesso`, `aviso`, `perigo`, `info`) |
-| `EstadoVazio` | lista vazia ou carregando | `children` |
+| `EstadoVazio` | lista vazia | `children` |
+| `CardDestaque` | envolve um card e faz um anel verde piscar quando o valor muda por AÇÃO do usuário | `valor` (null = carregando, não pisca), `chave` (outra chave = outros dados, não pisca), `raio`, `style` |
+| `Esqueleto` / `EsqueletoLista` / `EsqueletoPagina` | forma do conteúdo enquanto carrega (primeira carga), no lugar de \\Carregando...\\ | `largura`, `altura`, `raio` / `linhas` |
 
 Modais: use `SlideModal` como base (título, largura, animação) e o kit dentro dele. `ModalConfirmacao` já usa o kit e aceita `entidade`
 ("seguimento", "fundo"...) para a mensagem não dizer "usuário" quando é outra coisa.
@@ -91,6 +95,22 @@ escritos à mão por estas peças e os hex por tokens. Validação de formulári
 
 Modais: `SlideModal`, `ModalFormulario`, `ModalTrocarSenha` e `modalNovaOperacao` já usam os tokens e o `Botao` (a paleta azulada antiga foi removida).
 Ainda com estilo escrito à mão: as telas grandes (`controleAtivos`, `rendimentos`, `operacoes`), `GridDados`, `Sidebar` e `TopBar`.
+## Movimento (durações e curvas)
+
+Use os tokens do `global.css` em vez de números soltos, para o app todo ter o mesmo ritmo:
+
+| Token | Valor | Para quê |
+|---|---|---|
+| `--dur-rapida` | 150 ms | micro feedback (hover, pressionar) |
+| `--dur-normal` | 200 ms | elementos pequenos (menus, esmaecer) |
+| `--dur-lenta` | 300 ms | elementos grandes (painéis, barra inferior) |
+| `--dur-destaque` | 600 ms | aviso de que um valor mudou (`CardDestaque`) |
+| `--ease-entrada` | `cubic-bezier(0.22, 1, 0.36, 1)` | chega rápido e assenta devagar |
+| `--ease-saida` | `cubic-bezier(0.55, 0, 1, 0.45)` | sai devagar e acelera |
+
+- Prefira **transição** de CSS (interrompível no meio) a animação por etapas para coisas que abrem e fecham.
+- Quem pede menos movimento no sistema (`prefers-reduced-motion`) já é tratado no `global.css`: as transições ficam quase instantâneas.
+- Valor que muda por clique do usuário (ex.: Atualizar Cotações) usa `CardDestaque`. Carga inicial usa `Esqueleto`, não texto "Carregando...".
 ## Acessibilidade e app instalado
 
 - **Contraste:** texto de leitura usa no mínimo `--texto-mudo` (4,65:1). `--texto-apagado` é só para desabilitado/decorativo. Ao criar um token de texto novo, calcule o contraste (mínimo 4,5:1 sobre `--surface`).

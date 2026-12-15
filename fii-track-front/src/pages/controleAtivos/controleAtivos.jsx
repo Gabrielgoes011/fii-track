@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { FiLayers, FiRefreshCw, FiEdit2, FiPlus, FiChevronDown, FiChevronUp, FiTrash2, FiCheck, FiX, FiBriefcase, FiSearch } from 'react-icons/fi';
 import { AiOutlineInfoCircle } from 'react-icons/ai';
 import SkeletonTable from '../../components/SkeletonTable/SkeletonTable';
+import { CardDestaque, Esqueleto } from '../../components/ui';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import { useControleAtivos } from '../../hooks/controleAtivos/useControleAtivos';
 import { useHistoricoCarteira } from '../../hooks/controleAtivos/useHistoricoCarteira';
@@ -35,7 +36,11 @@ const BADGE = {
 // ─── KPI Card ─────────────────────────────────────────────────────────────────
 function KpiCard({ icon: Icon, label, valor, sub, cor, loading: ld, isMobile }) {
   return (
+    // CardDestaque: o card pisca quando o total muda por ação do usuário (ex.: Atualizar Cotações).
+    // Carregando = valor null, então a primeira carga não pisca.
+    <CardDestaque valor={ld ? null : valor} style={{ display: 'flex', minWidth: 0 }}>
     <div style={{
+      flex: 1,
       background: 'var(--surface)', border: '1px solid var(--borda)', borderRadius: '12px',
       padding: isMobile ? '0.65rem 0.75rem' : '1rem 1.25rem',
       display: 'flex', flexDirection: isMobile ? 'column' : 'row',
@@ -62,11 +67,12 @@ function KpiCard({ icon: Icon, label, valor, sub, cor, loading: ld, isMobile }) 
           lineHeight: 1.2, whiteSpace: isMobile ? 'normal' : 'nowrap',
           overflowWrap: isMobile ? 'anywhere' : undefined,
         }}>
-          {ld ? '···' : valor}
+          {ld ? <Esqueleto largura="70%" altura="1.05rem" style={{ marginTop: '2px' }} /> : valor}
         </p>
         {sub && <p className="vp" style={{ margin: '1px 0 0', fontSize: isMobile ? '10px' : '11px', color: sub.cor ?? 'var(--texto-mudo)', overflowWrap: isMobile ? 'anywhere' : undefined }}>{ld ? '' : sub.txt}</p>}
       </div>
     </div>
+    </CardDestaque>
   );
 }
 

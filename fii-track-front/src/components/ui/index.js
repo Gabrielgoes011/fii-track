@@ -7,3 +7,5 @@ export { default as CabecalhoPagina } from './CabecalhoPagina';
 export { default as Campo } from './Campo';
 export { default as Selo } from './Selo';
 export { default as EstadoVazio } from './EstadoVazio';
+export { default as CardDestaque } from './CardDestaque';
+export { default as Esqueleto, EsqueletoLista, EsqueletoPagina } from './Esqueleto';

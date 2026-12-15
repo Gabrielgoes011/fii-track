@@ -47,7 +47,17 @@
 
   /* Layout */
   --topbar-h: 60px;
-  --bottomnav-h: 58px;
+  --bottomnav-h: 62px;          /* altura da cápsula normal (a compacta é menor, mas o espaço reservado não muda) */
+
+  /* Movimento: use estes valores em vez de números soltos, para o app todo ter o mesmo ritmo.
+     rápida = micro feedback (hover, pressionar) | normal = elementos pequenos (menus, esmaecer)
+     lenta = elementos grandes (painéis, barra inferior) | destaque = aviso de que um valor mudou */
+  --dur-rapida: 150ms;
+  --dur-normal: 200ms;
+  --dur-lenta: 300ms;
+  --dur-destaque: 600ms;
+  --ease-entrada: cubic-bezier(0.22, 1, 0.36, 1);   /* chega rápido e assenta devagar */
+  --ease-saida: cubic-bezier(0.55, 0, 1, 0.45);     /* sai devagar e acelera */
 }
 
 /* ─── Reset ─── */
@@ -220,8 +230,9 @@ tr:hover td {
 ::-webkit-scrollbar-thumb:hover { background: var(--texto-apagado); }
 
 /* ─── Layout travado no celular ───
-   A tela tem altura fixa e SÓ o conteúdo rola. A barra inferior fica no fluxo (não é mais
-   position: fixed), então não sobe junto quando a barra de endereço do navegador recolhe.
+   A tela tem altura fixa (100dvh) e SÓ o conteúdo rola; a própria página nunca rola. Por isso a barra inferior
+   (cápsula flutuante, position: fixed) não sobe junto quando a barra de endereço do navegador recolhe.
+   O conteúdo reserva o espaço dela com padding embaixo (ver Layout.jsx).
    dvh = altura que respeita a barra do navegador (vh primeiro, como reserva para aparelho antigo). */
 .app-shell-mobile {
   display: flex;

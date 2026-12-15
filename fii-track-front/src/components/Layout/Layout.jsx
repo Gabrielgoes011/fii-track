@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Sidebar from '../Sidebar/Sidebar';
 import TopBar from '../TopBar/TopBar';
 import BottomNav from '../BottomNav/BottomNav';
@@ -7,12 +7,17 @@ import ModalTrocarSenha from '../ModalTrocarSenha/ModalTrocarSenha';
 import { usePrivacy } from '../../context/PrivacyContext';
 import { MOBILE_BP } from '../../hooks/useIsMobile';
 import { useTrocarSenha } from '../../hooks/auth/useTrocarSenha';
+import useBarraCompacta from '../../hooks/useBarraCompacta';
 
 function Layout({ children, onLogout, user }) {
   const [isMobile, setIsMobile] = useState(window.innerWidth < MOBILE_BP);
   const [sidebarOpen, setSidebarOpen] = useState(window.innerWidth >= MOBILE_BP);
   const { valoresOcultos } = usePrivacy();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // Celular: a barra inferior encolhe ao rolar para baixo e volta ao rolar para cima (a rolagem acontece na área de conteúdo).
+  const rolagemRef = useRef(null);
+  const [barraCompacta, setBarraCompacta] = useBarraCompacta(rolagemRef, isMobile, pathname);
 
   const {
     showTrocarSenhaModal, formData, loading,
@@ -87,6 +92,7 @@ function Layout({ children, onLogout, user }) {
 
       {/* Conteúdo principal */}
       <div
+        ref={rolagemRef}
         className={isMobile ? 'app-scroll-mobile' : undefined}
         style={{
           marginLeft: (!isMobile && sidebarOpen) ? '250px' : '0px',
@@ -100,8 +106,10 @@ function Layout({ children, onLogout, user }) {
         }}
       >
         <div style={{
-          // a barra inferior não cobre mais o conteúdo (ela fica fora da área que rola)
+          // celular: a barra flutua por cima do conteúdo, então reserva o espaço dela embaixo
+          // (altura da cápsula + área segura do aparelho). Não muda quando a barra encolhe, senão a rolagem pularia.
           padding: isMobile ? '16px 12px' : '24px',
+          paddingBottom: isMobile ? 'calc(var(--bottomnav-h) + env(safe-area-inset-bottom) + 16px)' : '24px',
           maxWidth: '1400px',
           margin: '0 auto',
         }}>
@@ -109,8 +117,8 @@ function Layout({ children, onLogout, user }) {
         </div>
       </div>
 
-      {/* Barra de navegação inferior — só no mobile (padrão app da B3/HUB3). Fica no fluxo, abaixo da área que rola. */}
-      {isMobile && <BottomNav />}
+      {/* Barra de navegação inferior — só no mobile (padrão app da B3/HUB3). Cápsula flutuante que encolhe ao rolar. */}
+      {isMobile && <BottomNav compacta={barraCompacta} aoTocar={() => setBarraCompacta(false)} />}
 
     </div>
   );

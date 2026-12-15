@@ -2,6 +2,7 @@ import React, { useState, Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import Layout from './components/Layout/Layout';
 import { authService } from './services/auth/authService';
+import { EsqueletoPagina } from './components/ui';
 
 // Cada tela vira um arquivo separado, baixado só quando a rota é aberta (code splitting).
 // O Layout (barra, menu) continua no pacote principal porque aparece em todas as telas.
@@ -28,6 +29,9 @@ import { PrivacyProvider } from './context/PrivacyContext';
 // Aviso mostrado enquanto o arquivo da tela é baixado. `cheio` ocupa a tela toda (login);
 // sem ele fica só na área de conteúdo (o menu e a barra de cima continuam na tela).
 function CarregandoPagina({ cheio = false }) {
+  // dentro do app (menu e barra já na tela): mostra a forma da página em vez de um texto no vazio
+  if (!cheio) return <EsqueletoPagina />;
+
   return (
     <div style={{
       minHeight: cheio ? '100vh' : '40vh', display: 'flex', alignItems: 'center', justifyContent: 'center',

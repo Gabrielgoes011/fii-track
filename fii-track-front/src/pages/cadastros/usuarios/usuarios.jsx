@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { EsqueletoLista } from '../../../components/ui';
 import { GridDados } from '../../../components/GridDados';
 import { useUsuarios } from '../../../hooks/cadastros/useUsuarios';
 import ModalFormulario from '../../../components/ModalFormulario/ModalFormulario';
@@ -102,7 +103,7 @@ function PaginaUsuarios() {
         {isMobile ? (
           <div>
             {loading ? (
-              <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--texto-mudo)' }}>Carregando...</div>
+              <EsqueletoLista />
             ) : users.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--texto-mudo)', background: 'var(--surface)', borderRadius: '10px', border: '1px solid var(--borda)' }}>
                 Nenhum usuário encontrado.

@@ -5,7 +5,7 @@ import { useSeguimentos } from '../../../hooks/cadastros/useSeguimentos';
 import ModalConfirmacao from '../../../components/ModalDeConfirmacao/ModalConfirmacao';
 import SkeletonTable from '../../../components/SkeletonTable/SkeletonTable';
 import SlideModal from '../../../components/SlideModal/SlideModal';
-import { Botao, BotaoIcone, Card, CardMetrica, CabecalhoPagina, Campo, EstadoVazio } from '../../../components/ui';
+import { Botao, BotaoIcone, Card, CardMetrica, CabecalhoPagina, Campo, EstadoVazio, EsqueletoLista } from '../../../components/ui';
 import { useIsMobile } from '../../../hooks/useIsMobile';
 import { toastError } from '../../../utils/responseUtils';
 
@@ -56,7 +56,7 @@ function PaginaSeguimentos() {
         {/* Lista mobile ou tabela desktop */}
         {isMobile ? (
           loading ? (
-            <EstadoVazio>Carregando...</EstadoVazio>
+            <EsqueletoLista linhas={3} />
           ) : seguimentos.length === 0 ? (
             <EstadoVazio>Nenhum seguimento encontrado.</EstadoVazio>
           ) : (
