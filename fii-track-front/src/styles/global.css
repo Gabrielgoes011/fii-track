@@ -98,6 +98,16 @@ textarea:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  /* Exceções: em vez de sumir, viram versões suaves e sem deslocamento (é o que o próprio iOS faz nesse modo).
+     A classe vence o * porque as duas regras têm !important e a classe é mais específica. */
+  /* barra inferior: muda de tamanho NO LUGAR, só que mais rápido */
+  .bottomnav, .bottomnav * { transition-duration: var(--dur-normal) !important; }
+  /* modais (SlideModal): só esmaecem, sem subir nem dar zoom */
+  .sm-fundo, .sm-cartao { transition-duration: var(--dur-normal) !important; }
+  .sm-cartao { transform: none !important; }
+  /* destaque do valor que mudou: o anel aparece e some, sem o leve zoom */
+  .card-destaque { animation-name: card-destaque-suave !important; animation-duration: var(--dur-destaque) !important; }
 }
 
 /* ─── Base ─── */

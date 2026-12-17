@@ -110,8 +110,8 @@ export default function SlideModal({ isOpen, onClose, title, width = '480px', ch
         .sm-body::-webkit-scrollbar-thumb { background: var(--borda-forte); border-radius: 4px; }
       `}</style>
 
-      <div ref={overlayRef} style={backdropStyle} onClick={handleOverlayClick}>
-        <div style={cardStyle}>
+      <div ref={overlayRef} className="sm-fundo" style={backdropStyle} onClick={handleOverlayClick}>
+        <div className="sm-cartao" style={cardStyle}>
 
           {/* ── Header ── */}
           <div style={{

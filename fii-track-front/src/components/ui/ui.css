@@ -223,5 +223,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-destaque, .ui-esqueleto { animation: none; }
+  .ui-esqueleto { animation: none; }
+}
+
+/* menos movimento: o anel do destaque aparece e some, sem o leve zoom (usado pelo global.css nesse modo) */
+@keyframes card-destaque-suave {
+  0%   { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent); }
+  35%  { box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 40%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }

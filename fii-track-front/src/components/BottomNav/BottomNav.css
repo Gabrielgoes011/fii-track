@@ -17,7 +17,10 @@
   align-items: center;
   justify-content: space-around;
   gap: 4px;
+  /* a width fica fixa e o que anima é o max-width, entre valores que viram pixels (vw e rem): o Safari do iPhone
+     não anima a troca entre calc(100% - …) e min(…), só pulava para o tamanho final */
   width: calc(100% - 1.5rem);
+  max-width: calc(100vw - 1.5rem);
   padding: 6px;
   transform: translateX(-50%);
   border-radius: 999px;
@@ -26,11 +29,11 @@
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  transition: width var(--dur-lenta) var(--ease-entrada), padding var(--dur-lenta) var(--ease-entrada);
+  transition: max-width var(--dur-lenta) var(--ease-entrada), padding var(--dur-lenta) var(--ease-entrada);
 }
 
 .bottomnav--compacta {
-  width: min(16rem, calc(100% - 1.5rem));
+  max-width: 16rem;
   padding: 4px;
 }
 
